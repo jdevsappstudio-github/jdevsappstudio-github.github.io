@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept: Save, Sort, Search</title>
+<meta name="description" content="Kept reads your screenshots and saved links into searchable cards with Gemini. On the phone with Gemini Nano, or in the cloud only after you say yes. Free for Android.">
+<link rel="canonical" href="https://jdevsappstudio.com/kept/">
+<meta name="theme-color" content="#F5F1EA">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JDevsAppStudio">
+<meta property="og:title" content="Kept: your saves, finally useful">
+<meta property="og:description" content="Screenshots and links, read into cards you can search and ask about. Built with Firebase AI Logic hybrid inference.">
+<meta property="og:url" content="https://jdevsappstudio.com/kept/">
+<meta property="og:image" content="https://jdevsappstudio.com/kept/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kept: your saves, finally useful. Cards for a café, five films to watch and a shakshuka recipe.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#F5F1EA; --surface:#FFFFFF; --ink:#1D1A1F; --ink-2:#4A4450; --ink-3:#6B6470; --line:#E6DFD6;
+  --plum:#6E2A5E; --plum-soft:#F1E4EE; --dev:#1E7A4C; --dev-bg:#E2F3E8; --cloud:#2458A6; --cloud-bg:#E3ECF8;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px}
+a{color:var(--plum)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.home img{width:32px;height:32px}
+.nav-links{display:flex;gap:20px;font-size:.92rem}
+.nav-links a{color:var(--ink-2);text-decoration:none}
+.nav-links a:hover{color:var(--plum)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:40px 64px}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--plum);background:var(--plum-soft);padding:5px 12px;border-radius:999px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.02em;margin:18px 0 18px;text-wrap:balance}
+h1 em{color:var(--plum);font-style:italic;font-weight:500}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:14px;font-size:1rem}
+.btn-primary{background:var(--plum);color:#fff}
+.btn-primary:hover{background:#5A2150}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--plum)}
+.fine{margin-top:14px;font-size:.85rem;color:var(--ink-3)}
+.phones{position:relative;height:540px}
+.phones img{position:absolute;width:250px;height:auto;border-radius:30px;border:6px solid var(--ink);box-shadow:0 24px 48px -20px rgba(29,26,31,.45);background:var(--ink)}
+.phones img:nth-child(1){left:0;top:40px;transform:rotate(-6deg)}
+.phones img:nth-child(2){right:0;top:0;transform:rotate(4deg)}
+
+section{padding-block:56px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.kicker{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.sub{color:var(--ink-2);max-width:40em;margin-top:12px}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.feat{background:var(--surface);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(29,26,31,.06),0 8px 24px -16px rgba(29,26,31,.18)}
+.feat h3{font-size:1.05rem;margin-bottom:6px}
+.feat p{color:var(--ink-2);font-size:.95rem}
+.feat .sw{width:28px;height:6px;border-radius:3px;margin-bottom:14px}
+
+.strip{display:flex;gap:16px;overflow-x:auto;padding:28px 2px 12px;scroll-snap-type:x mandatory}
+.strip figure{flex:0 0 220px;scroll-snap-align:start}
+.strip img{width:100%;height:auto;border-radius:24px;border:5px solid var(--ink);background:var(--ink);display:block}
+.strip figcaption{font-size:.88rem;color:var(--ink-2);margin-top:10px}
+
+.hybrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.route{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.chip.dev{color:var(--dev);background:var(--dev-bg)}
+.chip.cloud{color:var(--cloud);background:var(--cloud-bg)}
+.chip.log{color:var(--plum);background:var(--plum-soft)}
+.route h3{font-size:1.05rem;margin-bottom:6px}
+.route p{color:var(--ink-2);font-size:.95rem}
+.tech{margin-top:20px;font-size:.92rem;color:var(--ink-3)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--plum-soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
+
+.video{background:var(--ink);color:#F2EEF1;border-radius:24px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.video h2{color:#fff}
+.video p{color:#CFC6CD;margin-top:8px}
+.video .btn-primary{background:#E2A6D3;color:var(--ink)}
+
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:28px;max-width:46em}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-weight:600;font-size:.9rem;display:grid;place-items:center}
+.steps b{font-weight:600}
+.steps span{color:var(--ink-2)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--ink-3);font-size:.88rem;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{color:var(--plum)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .phones{height:420px;max-width:420px}
+  .phones img{width:190px}
+  .feats,.hybrid{grid-template-columns:1fr}
+  .video{grid-template-columns:1fr;padding:28px}
+}
+@media (max-width:420px){.phones{height:360px}.phones img{width:160px}}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Site">
+    <a class="home" href="https://jdevsappstudio.com/"><img src="img/icon.svg" alt="">Kept</a>
+    <div class="nav-links">
+      <a href="https://github.com/jdevsappstudio-github/kept">GitHub</a>
+      <a href="privacy-policy.html">Privacy</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="status">Free for Android · #BuildHybridAI 2026</span>
+      <h1>Your saves, <em>finally useful.</em></h1>
+      <p class="lede">Kept reads your screenshots and saved links into cards you can search and ask about. A recipe, five films a friend sent, a café to try: each one becomes a card with its title, tags, the items inside it, and the place, date or link.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://github.com/jdevsappstudio-github/kept/releases/latest">Download the APK</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.kept">Google Play (in review)</a>
+      </div>
+      <p class="fine">No account, no ads, every feature free. The Play listing is in Google's review; until it's live, the APK on GitHub is the same Play-signed build.</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img src="img/screen-1.webp" alt="" width="540" height="1200">
+      <img src="img/screen-3.webp" alt="" width="540" height="1200">
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2>Share it once. Find it when you need it.</h2>
+    <div class="feats">
+      <div class="feat"><div class="sw" style="background:#C886B8"></div><h3>Save from anywhere</h3><p>Share a link, text or screenshot to Kept from any app, or pick screenshots with the + button.</p></div>
+      <div class="feat"><div class="sw" style="background:#9DB8FF"></div><h3>Every save becomes a card</h3><p>Title, summary, type, tags and the items inside. Five movies in one screenshot become five entries.</p></div>
+      <div class="feat"><div class="sw" style="background:#7FD1A3"></div><h3>Shelves that name themselves</h3><p>Cards gather on shelves built from what you save, not a fixed list. Add your own collections on top.</p></div>
+      <div class="feat"><div class="sw" style="background:#C886B8"></div><h3>Search inside pictures</h3><p>A word that only appears in a screenshot finds it. Search runs on the phone and costs no AI calls.</p></div>
+      <div class="feat"><div class="sw" style="background:#9DB8FF"></div><h3>Ask your saves</h3><p>"What can I cook tonight?" gets an answer with links to the cards it used.</p></div>
+      <div class="feat"><div class="sw" style="background:#7FD1A3"></div><h3>Works offline</h3><p>Saves made without a signal wait, then read when you're back online.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Screens">
+  <div class="wrap">
+    <p class="kicker">Inside the app</p>
+    <h2>Real screens from the Play build</h2>
+    <div class="strip">
+      <figure><img src="img/screen-1.webp" alt="Home: three saves tagged, a Shakshuka recipe card and filter chips" width="540" height="1200" loading="lazy"><figcaption>Home: what you kept, sorted.</figcaption></figure>
+      <figure><img src="img/screen-2.webp" alt="A card's detail page with summary, tags and where it was read" width="540" height="1200" loading="lazy"><figcaption>Each card says where it was read.</figcaption></figure>
+      <figure><img src="img/screen-3.webp" alt="One screenshot read into five movie entries" width="540" height="1200" loading="lazy"><figcaption>One screenshot, five movies.</figcaption></figure>
+      <figure><img src="img/screen-4.webp" alt="Search results for a word found inside a screenshot" width="540" height="1200" loading="lazy"><figcaption>Search finds words inside pictures.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">How the AI works</p>
+    <h2>Hybrid by design, and you can see the route</h2>
+    <p class="sub">All AI runs through Firebase AI Logic. Kept picks a route for every read, and the card shows which one it took.</p>
+    <div class="hybrid">
+      <div class="route"><span class="chip dev">On this phone</span><h3>Gemini Nano</h3><p>On phones with Gemini Nano, screenshots are read on the device. They never leave the phone, even in airplane mode.</p></div>
+      <div class="route"><span class="chip cloud">Cloud</span><h3>Only after you say yes</h3><p>On phones without Nano, Kept asks before using Gemini in the cloud. Until then nothing is sent and saves wait.</p></div>
+      <div class="route"><span class="chip log">Sent log</span><h3>Every request, word for word</h3><p>Each cloud request is listed in the app exactly as sent, so you can check what left your phone.</p></div>
+    </div>
+    <p class="tech">Under the hood: one typed <code>@Generable</code> schema for both models, <code>ONLY_ON_DEVICE</code> and <code>ONLY_IN_CLOUD</code> inference modes, App Check with Play Integrity, and Remote Config for model choice. <a href="https://github.com/jdevsappstudio-github/kept#how-kept-uses-firebase-ai-logic">Read the details on GitHub</a>.</p>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="video">
+      <div>
+        <h2>See it in under three minutes</h2>
+        <p>A Friday with Kept: movie night, a recipe at the shop and a café a friend sent, all from screenshots.</p>
+      </div>
+      <a class="btn btn-primary" href="https://youtu.be/hMmcSS8HZkU" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <p class="kicker">Try it</p>
+    <h2>Install the APK on an Android phone</h2>
+    <ol class="steps">
+      <li><span><b>Download</b> the APK from the <a href="https://github.com/jdevsappstudio-github/kept/releases/latest">latest GitHub release</a> on an Android 8.0+ phone. A real phone is best: cloud reads are protected by App Check with Play Integrity.</span></li>
+      <li><span><b>Allow the install</b> when Android asks about installing from your browser or file manager.</span></li>
+      <li><span><b>Play Protect</b> may say the app is unknown and offer a security check. Kept isn't on Play yet, so it hasn't been scanned. Tap <b>Send this time</b> (or Don't send) and the install carries on.</span></li>
+      <li><span><b>Open Kept.</b> On a phone without Gemini Nano, choose to read in the cloud. Nothing to save yet? Tap <b>Try 3 examples</b>.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>&copy; 2026 JDevsAppStudio · Kept for Android · Apache-2.0</span>
+    <span class="foot-links">
+      <a href="https://github.com/jdevsappstudio-github/kept">Source</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="https://jdevsappstudio.com/">More apps</a>
+    </span>
+  </footer>
+</div>
+</body>
+</html>

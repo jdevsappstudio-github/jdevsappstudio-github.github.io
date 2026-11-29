@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>JDevsAppStudio</title>
-<meta name="description" content="JDevsAppStudio — small, focused Android apps. AnimePedia (anime quotes & ringtones), Bunku (attendance tracker) and Desk Rush (office survivor game)." />
+<meta name="description" content="JDevsAppStudio — small, focused Android apps. AnimePedia (anime quotes & ringtones), Bunku (attendance tracker), Desk Rush (office survivor game) and Kept (screenshots and saves, read into searchable cards)." />
 <link rel="canonical" href="https://jdevsappstudio.com/" />
 <meta name="theme-color" content="#0a0a10" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F3F3F6'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='800' fill='%230a0a10' text-anchor='middle'%3EJD%3C/text%3E%3C/svg%3E" />
@@ -22,6 +22,8 @@
   --bunku-2:#a855f7;
   --deskrush:#ff5a4e;
   --deskrush-2:#ffb4a8;
+  --kept:#C886B8;
+  --kept-2:#E2A6D3;
   color-scheme: dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -56,6 +58,7 @@ nav{
 .nav-link.animepedia .dot{ background:var(--animepedia-2); box-shadow:0 0 6px var(--animepedia-2); }
 .nav-link.bunku .dot{ background:var(--bunku-2); box-shadow:0 0 6px var(--bunku-2); }
 .nav-link.deskrush .dot{ background:var(--deskrush); box-shadow:0 0 6px var(--deskrush); }
+.nav-link.kept .dot{ background:var(--kept); box-shadow:0 0 6px var(--kept); }
 .nav-link:hover{ color:var(--text1); }
 @media (max-width:520px){ .nav-link span:not(.dot){ display:none } }
 
@@ -93,6 +96,8 @@ main::before{
 .app-card.bunku:hover{ border-color:var(--bunku); }
 .app-card.deskrush{ --glow:rgba(255,90,78,.16); }
 .app-card.deskrush:hover{ border-color:var(--deskrush); }
+.app-card.kept{ --glow:rgba(200,134,184,.16); }
+.app-card.kept:hover{ border-color:var(--kept); }
 
 .app-icon{
   width:3rem; height:3rem; border-radius:1rem; margin-bottom:1.25rem;
@@ -102,6 +107,8 @@ main::before{
 .bunku .app-icon{ background:linear-gradient(135deg,var(--bunku),var(--bunku-2)); }
 .deskrush .app-icon{ background:var(--deskrush); padding:0; overflow:hidden; }
 .deskrush .app-icon img{ width:100%; height:100%; }
+.kept .app-icon{ background:#1D1A1F; padding:0; overflow:hidden; }
+.kept .app-icon img{ width:100%; height:100%; }
 
 .app-card h2{ font-size:1.2rem; font-weight:800; color:var(--text1); margin-bottom:.4rem; letter-spacing:-.01em; }
 .app-card p{ font-size:.92rem; color:var(--text2); margin-bottom:1.25rem; min-height:2.8em; }
@@ -109,6 +116,7 @@ main::before{
 .animepedia .go{ color:var(--animepedia-2); }
 .bunku .go{ color:var(--bunku-2); }
 .deskrush .go{ color:var(--deskrush-2); }
+.kept .go{ color:var(--kept-2); }
 
 footer{ border-top:1px solid var(--border); padding:1.75rem; text-align:center; }
 .footer-links{ display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:.6rem; }
@@ -125,6 +133,7 @@ footer p{ color:var(--text3); font-size:.8rem; }
     <a class="nav-link animepedia" href="https://animepedia.jdevsappstudio.com" target="_blank" rel="noopener"><span class="dot"></span><span>AnimePedia</span></a>
     <a class="nav-link bunku" href="https://bunku.jdevsappstudio.com" target="_blank" rel="noopener"><span class="dot"></span><span>Bunku</span></a>
     <a class="nav-link deskrush" href="/deskrush/"><span class="dot"></span><span>Desk Rush</span></a>
+    <a class="nav-link kept" href="/kept/"><span class="dot"></span><span>Kept</span></a>
   </div>
 </nav>
 
@@ -152,6 +161,12 @@ footer p{ color:var(--text3); font-size:.8rem; }
       <h2>Desk Rush</h2>
       <p>Offline office survivor game: dodge chat pings, beat your bosses and make it to the door at 5 PM.</p>
       <span class="go">jdevsappstudio.com/deskrush &rarr;</span>
+    </a>
+    <a class="app-card kept" href="/kept/">
+      <div class="app-icon"><img src="/kept/img/icon.svg" alt=""></div>
+      <h2>Kept</h2>
+      <p>Screenshots and saved links, read into cards you can search and ask about. On the phone with Gemini Nano, or in the cloud only when you say yes.</p>
+      <span class="go">jdevsappstudio.com/kept &rarr;</span>
     </a>
   </div>
 </main>
