@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TapeTrend: Body Measurement Tracker | JDevsAppStudio</title>
+  <meta name="description" content="TapeTrend tracks weight, tape measurements and progress photos in one private Android app. Trend weight, body fat estimate. No ads, no account." />
+  <meta name="keywords" content="body measurement tracker, weight tracker, progress photos, trend weight, body fat estimate, body recomposition, tape measurements" />
+  <link rel="canonical" href="https://jdevsappstudio.com/inches/" />
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JDevsAppStudio" />
+  <meta property="og:title" content="TapeTrend: Body Measurement Tracker" />
+  <meta property="og:description" content="Weight, tape measurements and progress photos in one private Android app. No ads, no account." />
+  <meta property="og:url" content="https://jdevsappstudio.com/inches/" />
+  <meta property="og:image" content="https://jdevsappstudio.com/inches/img/screen-1.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "TapeTrend",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Android",
+        "description": "Body measurement tracker for weight, tape measurements and progress photos. Private, no ads, no account.",
+        "url": "https://jdevsappstudio.com/inches/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is the body fat number accurate?", "acceptedAnswer": { "@type": "Answer", "text": "It is an estimate worked out from your tape measurements. Calipers, scans and scales differ, so use it to follow your own direction over time." } },
+          { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your data stays on your phone." } },
+          { "@type": "Question", "name": "Can I move to a new phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Save a backup file, copy it across and restore it on the new phone." } },
+          { "@type": "Question", "name": "Does it track food or workouts?", "acceptedAnswer": { "@type": "Answer", "text": "No. TapeTrend only tracks weight, measurements and photos." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0E1108; color: #E6E9DF; font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; line-height: 1.6; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; border-bottom: 1px solid #262B1B; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -.02em; }
+    .logo span { color: #B5EF5A; }
+    .nav-link { color: #A0A592; text-decoration: none; font-size: .9rem; }
+    .nav-link:hover { color: #fff; }
+    .hero { text-align: center; padding: 4.5rem 1.5rem 3rem; max-width: 720px; margin: 0 auto; }
+    .hero img.icon { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 1.25rem; }
+    h1 { font-size: clamp(1.9rem, 5.5vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -.03em; margin-bottom: 1.25rem; }
+    h1 em { font-style: normal; color: #B5EF5A; }
+    .subtitle { font-size: 1.05rem; color: #A0A592; max-width: 540px; margin: 0 auto 2rem; }
+    .cta-group { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; background: #B5EF5A; color: #172A03; text-decoration: none; font-weight: 700; padding: .75rem 1.75rem; border-radius: 12px; }
+    .btn-primary:hover { background: #D2F79A; }
+    .btn-secondary { display: inline-flex; align-items: center; background: #181C10; border: 1px solid #333A24; color: #E6E9DF; text-decoration: none; padding: .75rem 1.75rem; border-radius: 12px; }
+    .btn-secondary:hover { border-color: #B5EF5A; }
+    .shot { text-align: center; margin: 0 auto 3rem; padding: 0 1.5rem; }
+    .shot img { max-width: 260px; width: 100%; height: auto; border-radius: 18px; border: 1px solid #262B1B; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; max-width: 900px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+    .feature { background: #13170C; border: 1px solid #262B1B; border-radius: 16px; padding: 1.5rem; }
+    .feature h2 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
+    .feature p { font-size: .9rem; color: #A0A592; }
+    .section { max-width: 720px; margin: 0 auto 3.5rem; padding: 0 1.5rem; }
+    .section h2 { font-size: 1.35rem; color: #fff; margin-bottom: .75rem; }
+    .section p, .section li { color: #C9CDBE; font-size: .95rem; margin-bottom: .6rem; }
+    .section ul { padding-left: 1.25rem; }
+    .section h3 { font-size: 1rem; color: #fff; margin: 1.1rem 0 .3rem; }
+    footer { border-top: 1px solid #262B1B; padding: 2rem 1.5rem; text-align: center; color: #A0A592; font-size: .85rem; }
+    footer a { color: #A0A592; text-decoration: none; }
+    footer a:hover { color: #B5EF5A; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: .75rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/inches/">Tape<span>Trend</span></a>
+  <a class="nav-link" href="privacy-policy.html">Privacy Policy</a>
+</nav>
+
+<section class="hero">
+  <img class="icon" src="img/icon.svg" alt="" width="88" height="88" />
+  <h1><em>TapeTrend</em>, the body measurement tracker for Android</h1>
+  <p class="subtitle">
+    Log your weight, tape measurements and progress photos in one private app. Your numbers stay on your phone:
+    no account, no ads.
+  </p>
+  <div class="cta-group">
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.inches&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinches_page" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+    <a class="btn-secondary" href="privacy-policy.html">Privacy Policy</a>
+  </div>
+</section>
+
+<div class="shot"><img src="img/screen-1.png" alt="TapeTrend on an Android phone" width="260" /></div>
+
+<section class="features">
+  <div class="feature"><h2>Trend weight</h2><p>The scale bounces day to day. TapeTrend smooths the noise into a trend line with a weekly rate and a goal-date forecast.</p></div>
+  <div class="feature"><h2>Guided tape measurements</h2><p>A drawn figure shows where to measure: waist, chest, hips, neck, shoulders, arms, thighs and calves, left and right.</p></div>
+  <div class="feature"><h2>Body fat estimate</h2><p>An estimate from your own tape measurements (US Navy method), clearly labelled as an estimate, not a medical result.</p></div>
+  <div class="feature"><h2>Progress photos with ghost overlay</h2><p>A faint overlay of your last photo lines up every shot. Compare before and after side by side or with a slider.</p></div>
+  <div class="feature"><h2>Private by design</h2><p>Photos stay in the app's private folder, are never uploaded and never appear in your gallery. Optional Photo lock.</p></div>
+  <div class="feature"><h2>Free and Pro</h2><p>Free: unlimited weigh-ins, all tape sites, photos, 90 days of charts, backup file. Pro adds full-history charts, CSV export and unlimited photo compare.</p></div>
+</section>
+
+<section class="section">
+  <h2>FAQ</h2>
+  <h3>Is the body fat number accurate?</h3>
+  <p>It is an estimate worked out from your tape measurements. Calipers, scans and scales differ, so use it to follow your own direction over time.</p>
+  <h3>Do I need an account?</h3>
+  <p>No. Your data stays on your phone.</p>
+  <h3>Can I move to a new phone?</h3>
+  <p>Yes. Save a backup file, copy it across and restore it on the new phone.</p>
+  <h3>Does it track food or workouts?</h3>
+  <p>No. TapeTrend only tracks weight, measurements and photos.</p>
+  <p style="margin-top:1.5rem">TapeTrend is not a medical device and does not give medical advice.</p>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="mailto:jdevsappstudio@gmail.com">Contact</a>
+    <a href="/">JDevsAppStudio</a>
+  </div>
+  <p>© 2026 JDevsAppStudio · TapeTrend for Android</p>
+</footer>
+
+</body>
+</html>
