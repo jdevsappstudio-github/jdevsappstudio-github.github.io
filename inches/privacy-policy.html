@@ -33,14 +33,14 @@
   <p class="nav"><a href="../">← JDevs App Studio</a></p>
 
   <h1>TapeTrend <span class="accent">Privacy Policy</span></h1>
-  <p class="meta">Last updated: 20 December 2026</p>
+  <p class="meta">Last updated: 22 December 2026</p>
 
   <p>
     TapeTrend is an Android app for tracking your weight, tape measurements and progress photos. This policy
     explains exactly what the app does and does not do with your information. In short:
-    <strong>your weigh-ins, measurements and photos stay on your phone</strong>, there is no account, there is no
-    analytics SDK and there are no ads. The only things that leave your phone are the purchase details described
-    under "Purchases" below.
+    <strong>your weigh-ins, measurements and photos stay on your phone</strong>, there is no account and there are
+    no ads. The only things that leave your phone are the purchase details described under "Purchases" and the
+    anonymous usage counts and crash reports described under "Advertising and analytics" below.
   </p>
 
   <h2>Your data stays on your device</h2>
@@ -59,10 +59,15 @@
 
   <h2>Advertising and analytics</h2>
   <p>
-    TapeTrend does not show ads and contains no advertising SDK. It contains no analytics or tracking SDK, and no
-    crash-reporting SDK. If you have turned on usage and diagnostics sharing in your Android settings, Google Play may
-    give us anonymous crash and performance reports for the app through the Play Console. We do not receive
-    anything that identifies you from them.
+    TapeTrend does not show ads and contains no advertising SDK. To learn which features are used and to fix crashes, the
+    app uses Google's <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong>. Firebase receives
+    the names of actions you take in the app (for example "weigh-in saved" or "goal set", sometimes with a small detail
+    such as which screen it came from or how many sites a session had), crash reports with device and app information
+    (phone model, Android version, app version), purchase events (which product, its price), an approximate location
+    (country or region) derived from the IP address, which Google masks, and a random app-instance ID that Firebase creates. It never receives
+    your weights, measurements, goals, photos or name. Firebase does not read your advertising ID for TapeTrend, and this
+    data is never used for advertising and never sold. Firebase acts as our service provider. Google Play may also give
+    us anonymous crash and performance reports if you turned on usage and diagnostics sharing in your Android settings.
   </p>
 
   <h2>Purchases</h2>
@@ -88,7 +93,8 @@
       ask for. Nothing is streamed or uploaded.</li>
     <li><strong>Biometrics / screen lock</strong> — used only if you turn on Photo lock, to confirm it is you before
       photos open. TapeTrend never receives your fingerprint or PIN; Android handles it.</li>
-    <li><strong>Internet</strong> — used only to talk to Google Play and RevenueCat for purchases.</li>
+    <li><strong>Internet</strong> — used only to talk to Google Play and RevenueCat for purchases, and to Firebase for
+      the usage counts and crash reports described above.</li>
     <li><strong>Advertising ID</strong> — declared for the purchase-analytics reason explained above.</li>
   </ul>
   <p>TapeTrend does not use your location, contacts, microphone or storage permissions, and it sends no notifications.</p>
@@ -122,7 +128,11 @@
     <strong>With our service providers:</strong> RevenueCat holds the anonymous app user ID and purchase status
     described above. To ask for that record to be deleted, email
     <a href="mailto:jdevsappstudio@gmail.com">jdevsappstudio@gmail.com</a> and we will pass the request to RevenueCat.
-    Deleting it means TapeTrend can no longer confirm a past Pro purchase from that record.
+    Deleting it means TapeTrend can no longer confirm a past Pro purchase from that record. Firebase keeps the usage
+    counts and crash reports tied only to the random app-instance ID; they contain no name, email, weights,
+    measurements or photos. Crashlytics keeps crash reports for 90 days. Firebase Analytics keeps event-level data linked to
+    the app-instance ID for a limited period (at most 14 months, set in our Analytics account); only aggregated counts that
+    identify no one are kept in our reports.
   </p>
 
   <h2>Third-party services</h2>
@@ -130,6 +140,7 @@
   <ul>
     <li>Google Play and Google Play Billing — <a href="https://policies.google.com/privacy">Google privacy</a></li>
     <li>RevenueCat (purchase verification) — <a href="https://www.revenuecat.com/privacy">RevenueCat privacy</a></li>
+    <li>Firebase Analytics and Crashlytics (usage counts, crash reports) — <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a></li>
   </ul>
 
   <h2>Changes to this policy</h2>
