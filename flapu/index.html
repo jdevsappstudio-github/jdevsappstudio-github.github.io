@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flapu: a to do list with 3 to 5 tasks a day</title>
+<meta name="description" content="Overwhelmed by your to do list? Flapu lets you pick 3 to 5 tasks, close the list and finish the day. Free for Android, works offline, no account.">
+<link rel="canonical" href="https://jdevsappstudio.com/flapu/">
+<meta name="theme-color" content="#F4F5FC">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JDevsAppStudio">
+<meta property="og:title" content="Flapu: a to do list with 3 to 5 tasks a day">
+<meta property="og:description" content="Overwhelmed by your to do list? Flapu lets you pick 3 to 5 tasks, close the list and finish the day. Free for Android, works offline, no account.">
+<meta property="og:url" content="https://jdevsappstudio.com/flapu/">
+<meta property="og:image" content="https://jdevsappstudio.com/flapu/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Inter:wght@400;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Flapu", "applicationCategory": "ProductivityApplication", "operatingSystem": "Android", "url": "https://jdevsappstudio.com/flapu/", "description": "Overwhelmed by your to do list? Flapu lets you pick 3 to 5 tasks, close the list and finish the day. Free for Android, works offline, no account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tasks should I put on a daily to do list?", "acceptedAnswer": {"@type": "Answer", "text": "Few enough to finish. Flapu lets you pick 3, 4 or 5, so the list stays a plan and not a pile."}}, {"@type": "Question", "name": "What happens to tasks I do not finish?", "acceptedAnswer": {"@type": "Answer", "text": "They go back to Capture. Nothing turns red and nothing is lost."}}, {"@type": "Question", "name": "Can I use it for the 1-3-5 rule?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. The 1-3-5 rule has nine tasks a day, and Flapu stops at five. If nine is often too many for you, five may fit better."}}, {"@type": "Question", "name": "Does it need the internet or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your tasks stay on your phone and the app works offline."}}]}]}</script>
+<style>
+:root{color-scheme:light;--bg:#F4F5FC;--card:#FFFFFF;--ink:#1B2350;--soft:#4B5380;--line:#D8DCF0;--act:#3E4E9E;--on:#FFFFFF;--link:#3E4E9E}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.home{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.home img{width:34px;height:34px;border-radius:9px}
+nav a:last-child{color:var(--soft);font-size:.95rem}
+.hero{padding-block:44px 36px;max-width:700px}
+h1,h2{font-family:Manrope,Georgia,serif;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.9rem);line-height:1.06}
+.lede{margin-top:18px;font-size:1.15rem;color:var(--soft);max-width:36em}
+.btn{display:inline-block;margin-top:26px;background:var(--act);color:var(--on);font-weight:700;text-decoration:none;padding:15px 26px;border-radius:14px}
+.fine{margin-top:12px;font-size:.93rem;color:var(--soft)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding-block:8px 20px;scroll-snap-type:x proximity}
+.strip img{flex:0 0 auto;width:236px;height:auto;border-radius:20px;scroll-snap-align:start;border:1px solid var(--line)}
+section{padding-block:36px}
+h2{font-size:1.75rem;line-height:1.2;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 36px}
+h3{font-size:1.08rem;margin-bottom:4px}
+.cols p,.faq p{color:var(--soft)}
+.faq h3{margin-top:20px}
+.faq p{max-width:40em}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:24px 36px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.93rem;color:var(--soft)}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Site"><a class="home" href="/flapu/"><img src="img/icon-192.png" alt="">Flapu</a><a href="/">More apps</a></nav>
+  <header class="hero">
+    <h1>Your to do list is too long. Pick three.</h1>
+    <p class="lede">Flapu is a daily to do list that closes. Choose the 3 to 5 tasks that matter today, close the list, and nothing else gets in until tomorrow.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.flapu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dflapu_page">Get Flapu on Google Play</a>
+    <p class="fine">Free, with one small banner ad. Works offline. No account.</p>
+  </header>
+  <div class="strip" tabindex="0" role="group" aria-label="Screens from the app">
+    <img src="img/screen-1.webp" alt="Picking three tasks for today in Flapu" width="540" height="1200">
+    <img src="img/screen-2.webp" alt="A closed list with two of three tasks ticked" width="540" height="1200">
+    <img src="img/screen-3.webp" alt="Day is done, with nothing else owed" width="540" height="1200" loading="lazy">
+    <img src="img/screen-4.webp" alt="Capture holds every other task for later" width="540" height="1200" loading="lazy">
+    <img src="img/screen-5.webp" alt="The week view shows the days you finished" width="540" height="1200" loading="lazy">
+  </div>
+  <section>
+    <h2>How a day goes</h2>
+    <div class="cols">
+      <div><h3>Write everything down</h3><p>New tasks land in Capture, so they are out of your head and off today’s list.</p></div>
+      <div><h3>Pick 3 to 5</h3><p>Choose what matters today and put it in order.</p></div>
+      <div><h3>Close the list</h3><p>That is your day. If something urgent comes up, swap it for a task you picked.</p></div>
+      <div><h3>Finish</h3><p>Tick the last one and the day is done. Whatever is left goes back to Capture.</p></div>
+    </div>
+  </section>
+  <section class="faq">
+    <h2>Questions people ask</h2>
+    <h3>How many tasks should I put on a daily to do list?</h3>
+    <p>Few enough to finish. Flapu lets you pick 3, 4 or 5, so the list stays a plan and not a pile.</p>
+    <h3>What happens to tasks I do not finish?</h3>
+    <p>They go back to Capture. Nothing turns red and nothing is lost.</p>
+    <h3>Can I use it for the 1-3-5 rule?</h3>
+    <p>Partly. The 1-3-5 rule has nine tasks a day, and Flapu stops at five. If nine is often too many for you, five may fit better.</p>
+    <h3>Does it need the internet or an account?</h3>
+    <p>No. Your tasks stay on your phone and the app works offline.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.flapu&amp;referrer=utm_source%3Dweb%26utm_medium%3Dflapu_page">Get Flapu on Google Play</a>
+  </section>
+  <footer><span>&copy; 2026 JDevsAppStudio</span><a href="privacy-policy.html">Privacy policy</a><a href="mailto:jdevsappstudio@gmail.com">Contact</a></footer>
+</div>
+</body>
+</html>
