@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk Rush: Office Survivor – an offline office survivor game for Android</title>
-<meta name="description" content="Desk Rush is an offline office survivor game for Android: a one-hand roguelike auto-shooter. Dodge chat pings and P0 tickets, beat your bosses and climb from Intern to the top.">
+<meta name="description" content="Desk Rush is an offline office survivor game for Android: a one-hand roguelike auto-shooter. Dodge chat pings and P0 tickets, beat your bosses and climb from Intern to the top. Play the first shift in your browser.">
 <link rel="canonical" href="https://jdevsappstudio.com/deskrush/">
 <meta name="theme-color" content="#ff5a4e">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -55,6 +55,9 @@
 .hero h1 span{display:block;color:var(--coral);-webkit-text-stroke:0}
 .lede{font-size:20px;margin:18px 0 8px;max-width:34ch}
 .sub{color:var(--mute);margin:0 0 28px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn.alt{background:var(--card);color:var(--ink)}
+.cta .btns{justify-content:center}
 .small{color:var(--mute);font-size:14px;margin:14px 0 0}
 .phone{justify-self:center;width:min(300px,78vw);padding:10px;border-radius:30px;transform:rotate(2deg)}
 .phone img{border-radius:20px;border:2px solid var(--ink);aspect-ratio:540/1148;width:100%;height:auto}
@@ -88,6 +91,7 @@
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:36px;padding-top:20px;text-align:center}
   .lede,.sub{margin-left:auto;margin-right:auto}
+  .btns{justify-content:center}
   .feat,.feat:nth-child(even){grid-template-columns:1fr;gap:20px;text-align:center}
   .feat:nth-child(even) .shot{order:0}
   .feat p{margin:0 auto}
@@ -118,11 +122,14 @@
       <h1>Desk Rush<span>Office Survivor</span></h1>
       <p class="lede">Dodge pings, beat your bosses and climb the ladder. The door opens at 5 PM.</p>
       <p class="sub">You're the new hire in an office nobody has ever left. Chat pings swarm you, P0 tickets rush you, and the meeting invites keep coming. Keep moving and make it to the door.</p>
+      <div class="btns">
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.clockout.officesurvivor">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#fff" stroke="#1b2433" stroke-width="2" stroke-linejoin="round"/></svg>
         Get it on Google Play
       </a>
-      <p class="small">Free to play. Optional ads, and one optional Pro purchase.</p>
+      <a class="btn alt" href="play/">Play in your browser</a>
+      </div>
+      <p class="small">Try the first shift in your browser, with no install or sign-up. The full game is free on Android, with optional ads and one optional Pro purchase.</p>
     </div>
     <div class="card phone">
       <img src="img/play.webp" alt="Gameplay: the player in the middle of an office floor, surrounded by chat pings, Quick Call meeting invites and P0 tickets, with the 5 PM clock and the health bar at the top." width="540" height="1148" fetchpriority="high">
@@ -173,10 +180,13 @@
   <section class="card cta">
     <h2>Ready to clock out?</h2>
     <p>If you've ever been told a meeting would only take five minutes, this one is for you.</p>
+    <div class="btns">
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.clockout.officesurvivor">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#fff" stroke="#1b2433" stroke-width="2" stroke-linejoin="round"/></svg>
       Get it on Google Play
     </a>
+    <a class="btn alt" href="play/">Play in your browser</a>
+    </div>
   </section>
 
   <section class="card press" id="press">

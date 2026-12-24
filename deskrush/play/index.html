@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Play Desk Rush in your browser: free office survivor game</title>
+<meta name="description" content="Play the first shift of Desk Rush free in your browser. No install, no sign-up, no ads. Dodge chat pings, finish your tasks and reach the door at 5 PM.">
+<link rel="canonical" href="https://jdevsappstudio.com/deskrush/play/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e8eef5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play Desk Rush in your browser: free office survivor game">
+<meta property="og:description" content="Play the first shift of Desk Rush free in your browser. No install, no sign-up, no ads. Dodge chat pings, finish your tasks and reach the door at 5 PM.">
+<meta property="og:url" content="https://jdevsappstudio.com/deskrush/play/">
+<meta property="og:image" content="https://jdevsappstudio.com/deskrush/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" href="fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Layout: office floor plan. Canvas arena is the blueprint; panels are memos and timesheets with hard ink shadows. Single light look by choice. */
+/* Fonts are bundled (OFL, see fonts/), so the game looks right offline. Latin subset. */
+@font-face{font-family:'Chakra Petch';font-weight:600;font-display:swap;src:url(fonts/chakra-petch-600.woff2) format('woff2')}
+@font-face{font-family:'Chakra Petch';font-weight:700;font-display:swap;src:url(fonts/chakra-petch-700.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url(fonts/dm-sans-400.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:600;font-display:swap;src:url(fonts/dm-sans-600.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url(fonts/dm-sans-700.woff2) format('woff2')}
+:root{--paper:#e8eef5;--ink:#1b2433;--coral:#ff5a4e;--blue:#3d7bff;--gold:#e9a800;--green:#12a678;--red:#e03131;--card:#fbfcfe;--mute:#5d6b80;--line:#d2dbe8;--disp:'Chakra Petch',ui-monospace,monospace;--ui:'DM Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+
+/* HUD: health, clock, pause. One meter underneath. Nothing else. */
+.hud{position:fixed;left:0;right:0;top:0;max-width:520px;margin-inline:auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));background:rgba(232,238,245,.82);pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.hudRow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.hp{position:relative;height:20px;border:2px solid var(--ink);background:var(--card);box-shadow:2px 2px 0 var(--ink)}
+.hp span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:12px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.hp i{display:block;height:100%;width:100%;background:var(--coral)}.hp i.low{background:var(--red)}
+.goal{font-family:var(--disp);font-size:13px;text-align:center;width:fit-content;margin:4px auto 0;padding:0 8px;color:var(--ink);background:rgba(251,252,254,.9)}
+.clock{font-family:var(--disp);font-size:28px;line-height:1;font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:3px 9px}.clock.held{background:var(--red);color:#fff;animation:heldClock .5s ease-in-out infinite alternate}@keyframes heldClock{to{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.clock.held{animation:none}}
+.pbtn{pointer-events:auto;justify-self:end;width:40px;height:36px;padding:0;font-family:var(--disp);box-shadow:2px 2px 0 var(--ink)}
+.segs{display:flex;gap:3px;align-items:center}.segs::after{content:"";flex:none;width:14px;height:14px;margin-left:2px;border:2px solid var(--ink);background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat,#7048e8}.segs.next::after{animation:nextPower .5s ease-in-out infinite alternate}@keyframes nextPower{to{transform:scale(1.35)}}@media (prefers-reduced-motion:reduce){.segs.next::after{animation:none;transform:scale(1.25)}}.segs i{flex:1;height:8px;border:2px solid var(--ink);background:var(--card)}.segs i.on{background:var(--gold)}
+.bossBar{display:grid;gap:3px;text-align:center;font-family:var(--disp);font-size:14px}
+.bossBar>div{height:12px;border:2px solid var(--ink);background:var(--card)}.bossBar i{display:block;height:100%;background:var(--red)}
+.hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 38%);transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--disp);font-size:18px;padding:7px 14px;white-space:nowrap;pointer-events:none}
+.reviveNote{margin-top:-6px;text-align:center;color:var(--ink);font-size:15px}
+.say{position:fixed;left:12px;right:12px;top:21%;text-align:center;line-height:1.1;font-family:var(--disp);font-size:min(34px,8.5vw);pointer-events:none;color:var(--ink);text-shadow:0 0 8px var(--paper),0 0 14px var(--paper),0 0 20px var(--paper)}
+#evBar{min-width:0;overflow:hidden;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:#fff;font-family:var(--disp);font-size:14px;line-height:1}
+.evRow{display:flex;align-items:center;gap:6px;padding:3px 0 3px 6px}
+#evIcon{flex:none;display:grid;place-items:center}
+.evRun{flex:1;min-width:0;overflow:hidden;white-space:pre}
+#evText{display:inline-block;animation:evRun 14s linear infinite}
+@keyframes evRun{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#evText{animation:none}}
+#evFill{display:block;height:5px;background:#fff;transform-origin:left}
+
+/* Screens */
+.screen{position:fixed;inset:0;display:grid;place-items:center;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.dim{background:rgba(232,238,245,.78)}
+.panel{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px;width:min(380px,100%);display:grid;gap:14px}
+h1{font-family:var(--disp);font-size:clamp(52px,16vw,72px);line-height:.92;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--coral)}
+h2{font-family:var(--disp);font-size:32px;line-height:1;margin:0;text-wrap:balance}
+button{font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border:2px solid var(--ink);background:var(--card);padding:10px 14px;box-shadow:3px 3px 0 var(--ink);touch-action:manipulation}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.cta{background:var(--coral);color:#fff;font-family:var(--disp);font-size:24px;padding:15px;box-shadow:4px 4px 0 var(--ink)}
+/* Green always means play. */
+.cta.go{background:var(--green)}
+/* Desk, Stages and Store: the same three tabs wherever you are between stages. */
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{position:relative;display:grid;justify-items:center;gap:1px;padding:5px 2px;font-size:14px;line-height:1.1;box-shadow:2px 2px 0 var(--ink)}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tab small{font-size:11px;font-weight:600}
+/* The result card fits a 640 px screen without scrolling. */
+#result .panel{gap:10px;padding:16px}#result .pair:not(:has(button:not([hidden]))){display:none}
+#home .tabbar{margin-top:8px}
+#benefits .row .pay{margin-left:auto}#confirm,#boostSheet,#proSheet,#savePrompt,#leave{z-index:5}
+#leave h2,#leave .sub{text-align:center}.lvWave{font-size:34px;line-height:1;text-align:center}
+#bAct{flex:none}#bAct .cta{font-size:18px;padding:11px}
+#bsList,#cpList{display:grid;gap:6px}#cpList .cpRow{display:block;padding:8px 10px}#cpList .cpRow strong{display:block;font-family:var(--disp);font-size:17px}#cpList .cpRow span{font-size:12px;color:var(--mute)}#boostSheet .sub{margin:-6px 0 0}
+.boostRow{width:100%;text-align:left;padding:8px 10px;border-top:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:600}.boostRow.on{background:var(--gold)}.boostRow.on span{color:var(--ink)}#confirm .sub{margin:0;font-size:15px}
+#result .tab{grid-auto-flow:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px}
+.tab.on{background:var(--ink);color:#fff}.tab.on:active{transform:none;box-shadow:2px 2px 0 var(--ink)}
+/* One line whatever the stage name: --n is its length in letters. */
+.cta.fit{white-space:nowrap;padding-inline:6px;font-size:min(24px,calc((min(100vw,380px) - 80px) / var(--n) * 1.75))}
+/* Small buttons keep their look but take a bigger tap. */
+.pbtn,.deskTop button,.trayClose,.quiet,.drawer{position:relative}.pbtn::after,.deskTop button::after,.trayClose::after,.quiet::after,.drawer::after{content:"";position:absolute;inset:-6px -4px}
+.quiet{background:none;border:0;box-shadow:none;color:var(--mute);padding:8px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 104px;gap:10px}.two button{padding-inline:6px;white-space:nowrap;font-size:min(16px,4.2vw)}
+.badge{position:relative}.badge b{position:absolute;top:-6px;right:-6px;width:14px;height:14px;background:var(--coral);border:2px solid var(--ink);border-radius:50%}
+.stars{color:var(--gold);letter-spacing:.14em;font-size:20px;-webkit-text-stroke:1px var(--ink)}
+.bar{height:9px;border:2px solid var(--ink);background:#fff}.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.benefit{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:11px 0;border-top:2px solid var(--line)}
+.benefit strong{display:block;font-family:var(--disp);font-size:17px}.benefit span{font-size:13px;color:var(--mute)}
+.skin{grid-template-columns:40px 1fr auto}.skin canvas{width:40px;height:40px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabs button{min-height:44px;padding:10px 2px;font-size:13px}.tabs .on{background:var(--ink);color:#fff}
+.pair{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.pair button{padding:10px 6px;font-size:14px}
+/* The store's head, tabs and Done stay put, and only the list scrolls. */
+#benefits{align-items:start;overflow:hidden}#benefits .panel{height:calc(100dvh - 40px);display:flex;flex-direction:column;gap:8px;padding:14px}#bList{flex:1;overflow-y:auto;min-height:0;overscroll-behavior:contain}#bBack{flex:none}#benefits h2{font-size:24px}
+.pips{color:var(--blue);font-size:11px;letter-spacing:.14em;margin-top:2px}
+.pay{font-family:var(--disp);font-size:19px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* My workstation: the home screen. The tray slides up over the buttons. */
+.deskArt{position:relative;min-height:0;background:#c7d1e0}.deskArt canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#wkCenter{position:absolute;right:10px;bottom:10px;padding:7px 10px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.deskTop{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px}.deskTop h2{font-size:22px}.deskTop button{padding:7px 9px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.tray{display:grid;gap:8px}.trayHead strong{font-family:var(--disp);font-size:18px}.trayHead .sub{margin-left:auto}.trayClose{padding:4px 9px;box-shadow:2px 2px 0 var(--ink)}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.trayActs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.trayActs .cta{font-size:18px;padding:11px}
+.look{display:grid;justify-items:center;align-content:start;gap:2px;padding:5px 2px;font-weight:600;line-height:1.1;box-shadow:2px 2px 0 var(--ink)}
+.look canvas{width:44px;height:44px}.look strong{font-family:var(--disp);font-size:11px;text-wrap:balance}.look small{font-size:11px;color:var(--mute)}.look.on{background:var(--gold)}.look.on small{color:var(--ink)}
+.storeArt{width:100%;height:110px;display:block;border:2px solid var(--ink);cursor:pointer;margin-top:8px}#bList>.sub{margin:6px 0 8px}
+.deskStrip{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:13px;color:var(--mute);line-height:1.25}.deskStrip canvas{width:104px;height:70px;display:block;border:2px solid var(--ink);box-sizing:content-box}.deskStrip strong{display:block;font-family:var(--disp);font-size:16px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){#wkTray{animation:trayUp .18s ease-out}@keyframes trayUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
+
+/* Career map: full screen. Stage 1 at the bottom, the promotion boss at the top. Only the middle scrolls. */
+.mapScreen{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper)}
+#road{grid-row:2;grid-column:1}#mBottom{grid-row:3;grid-column:1}
+.mapTop,.mapBottom{background:var(--card);border-color:var(--ink);border-style:solid;border-width:0;position:relative;z-index:1}
+.mapTop{border-bottom-width:2px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.mapBottom{border-top-width:2px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px))}
+.mapInner{max-width:520px;margin-inline:auto;display:grid;gap:7px}
+.mapBottom .cta{padding:11px}
+.look.rare{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr auto;align-items:center;justify-items:start;gap:8px;padding:4px 8px;background:#f3eefe}.look.rare strong{font-size:13px}.look.rare.on{background:var(--gold)}
+#mBottom{padding-top:0}
+.drawer{width:100%;min-height:30px;padding:4px;border:0;background:none;box-shadow:none;font-family:var(--disp);font-size:14px;color:var(--mute)}
+.drawer:active:not(:disabled){transform:none;box-shadow:none}
+.drawer.closed{min-height:44px;color:var(--ink)}
+.drawerBody{width:100%}
+@media (prefers-reduced-motion:no-preference){.drawerBody{animation:trayUp .18s ease-out}}
+.boosts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.boost{display:grid;gap:1px;padding:5px 3px;font-weight:600;line-height:1.1;box-shadow:2px 2px 0 var(--ink)}
+.boost strong{font-family:var(--disp);font-size:12px}.boost small{font-size:10px;color:var(--mute)}.boost b{font-size:12px}
+.boost.on{background:var(--gold)}.boost.on small{color:var(--ink)}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:12px;font-weight:700;text-align:center}
+.days li{border:2px solid var(--line);padding:6px 0;color:var(--mute)}.days .got{background:var(--line)}.days .now{border-color:var(--ink);background:var(--gold);color:var(--ink)}
+.goals{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}.goals b{color:var(--gold);-webkit-text-stroke:.5px var(--ink)}
+.roadTop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:8px}.roadTop button{height:44px;padding:0;font-size:20px}.roadTop h2{font-size:26px}
+.sub{font-size:13px;color:var(--mute)}
+.mapScroll{overflow-x:hidden;overflow-y:scroll;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#c7d1e0}
+.map{position:relative;max-width:520px;margin-inline:auto}
+#mapArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.node{position:absolute;width:150px;margin-left:-75px;display:grid;justify-items:center;gap:3px;touch-action:pan-y}
+.node .disc{position:relative;width:64px;height:64px;padding:0;border-radius:50%;box-shadow:3px 3px 0 var(--ink);font-family:var(--disp);font-size:24px;border-width:3px;touch-action:pan-y}
+.node.boss .disc{width:86px;height:86px;font-size:30px;background:var(--coral);color:#fff}
+.node.mid .disc{width:74px;height:74px;background:var(--blue);color:#fff}
+.node.done .disc{background:var(--gold);color:var(--ink)}
+.node.locked .disc{background:#dfe5ee;color:var(--mute)}
+.node.sel .disc{outline:4px solid var(--ink);outline-offset:3px}
+.tag{background:rgba(251,252,254,.95);border:1.5px solid var(--ink);padding:1px 7px;text-align:center;line-height:1.15;max-width:150px}
+.tag strong{display:block;font-family:var(--disp);font-size:13px}.tag small{display:block;font-size:11px;color:var(--mute)}
+.tag .flag{display:block;font-family:var(--disp);font-size:11px;letter-spacing:.06em;color:#fff;background:var(--blue);margin:0 -7px 1px;padding:1px 0}.node.boss .tag .flag{background:var(--red)}
+.tag .stars{font-size:13px;letter-spacing:.06em;-webkit-text-stroke:0;line-height:1}
+.node.event .disc{box-shadow:0 0 0 4px #7048e8,3px 3px 0 4px var(--ink)}
+.node.event:not(.done):not(.locked) .disc{background:#e7e0ff}
+.node.event .tag .flag{background:#7048e8}
+.node.locked:not(.boss):not(.mid):not(.event) .tag{opacity:.7}
+.node.boss.locked .disc{background:#ffb3ad;color:#fff}
+.node.mid.locked .disc{background:#b5ccff;color:#fff}
+.me{position:absolute;left:50%;top:-20px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--coral);border:2.5px solid var(--ink);animation:bob 1s ease-in-out infinite alternate;pointer-events:none}
+.me::after{content:"";position:absolute;left:5px;right:5px;top:5px;height:6px;border-bottom:2px solid #fff;border-radius:50%}
+@keyframes bob{to{transform:translateY(-7px)}}
+.node.now .disc::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--coral);animation:ping 1.3s ease-out infinite;pointer-events:none}
+@keyframes ping{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+.node.pop .disc{animation:pop .7s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.me,.node.now .disc::before,.node.pop .disc{animation:none}}
+
+/* Results read like a timesheet and a performance review */
+.stamp{justify-self:start;font-family:var(--disp);font-size:14px;letter-spacing:.06em;padding:2px 8px;border:2px solid;transform:rotate(-2deg)}
+.stamp.good{color:var(--green)}.stamp.bad{color:var(--red)}
+.review{text-align:center;display:grid;gap:2px;padding:10px 0;border-block:2px solid var(--line)}
+.review strong{font-family:var(--disp);font-size:20px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.checks li{display:flex;gap:8px;align-items:center}.checks span{width:18px;font-weight:700;text-align:center}.checks .ok{color:var(--ink)}.checks .ok span{color:var(--green)}
+.powers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.powers li{border:2px solid var(--ink);padding:3px 8px;font-size:13px;font-weight:700}
+.stats{display:grid;gap:4px;font-size:15px}.stats strong{font-family:var(--disp);font-variant-numeric:tabular-nums}
+.none{margin:0;color:var(--mute);font-size:14px}
+
+/* Story and stage memo */
+#storyUi{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 30px) max(16px,env(safe-area-inset-left,0px));gap:14px}
+#stSkip{justify-self:end;grid-row:1}
+#stLine{grid-row:3;font-family:var(--disp);font-size:clamp(28px,8.5vw,40px);line-height:1.08;text-align:center;text-wrap:balance;min-height:2.2em;display:grid;place-items:center;text-shadow:0 0 10px var(--paper),0 0 10px var(--paper)}
+#stCta{grid-row:4;justify-self:center;width:min(320px,100%)}
+.scene #stLine{font-size:clamp(20px,6vw,28px);background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;text-shadow:none;min-height:0}
+.memo{cursor:pointer}
+.memo .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.memo p{margin:0;font-size:18px;line-height:1.35}
+.memo .eventNote{font-size:15px;color:var(--mute);padding-top:10px;border-top:2px solid var(--line)}
+
+/* Pro: violet marks anything Pro, so it never looks like a coin or Stock Options price. */
+.proTag,.proLink b{font-family:var(--disp);font-size:10px;letter-spacing:.06em;color:#fff;background:#7048e8;padding:1px 5px;vertical-align:1px}
+.proLink{padding:2px 8px;font-size:13px}
+.adsOn{padding:2px 8px;font-size:13px}.adsOn u{color:var(--ink);text-underline-offset:2px}
+#consent{z-index:6}
+.csText{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.csPair button{padding:13px 6px;font-size:17px;font-weight:700}
+.setLink.csLink{padding:8px;text-align:center;font-size:14px;box-shadow:none;border-width:0;background:none;color:var(--mute);text-decoration:underline}
+.proBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;font-size:13px;background:#f3eefe;box-shadow:2px 2px 0 var(--ink);text-align:left}
+.look.rare.half{grid-column:span 2;grid-template-columns:36px 1fr;gap:6px;padding:4px 6px}.look.rare.half canvas{width:36px;height:36px;grid-row:span 2}.look.rare.half strong,.look.rare.half small{grid-column:2;text-align:left}
+.look.pro{background:#f3eefe;border-style:dashed}.look.pro.on{background:var(--gold);border-style:solid}
+.offline{margin:0;display:grid;gap:2px;font-size:14px;color:var(--mute)}.offline strong{font-family:var(--disp);font-size:17px;color:var(--red)}
+.pair button small{display:block;font-size:11px;font-weight:600;color:var(--mute)}
+#proRows li{color:var(--ink)}
+/* Settings fit a 640 px screen: compact rows, one main button. */
+#settings .panel{gap:10px}
+.setList{display:grid;gap:6px}.setList button,.setLink{padding:8px 12px;text-align:left;font-size:15px}
+.setLink{display:block;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.setLink:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.testRow button{border-style:dashed;font-size:13px;padding:8px 6px}
+.setNote{margin:0}.setVer{text-align:center;font-size:12px}
+/* Browser demo */
+html{overscroll-behavior:none}
+#result .deskStrip,#result .tabbar{display:none}
+.demoPlay{display:block;text-align:center;text-decoration:none;border:2px solid var(--ink)}
+.demoText{text-align:center;color:var(--ink);font-weight:700}
+#demoMore,#demoStart p{margin:0}
+#demoQr{display:flex;align-items:center;gap:12px;font-size:15px}
+#demoQr[hidden]{display:none}
+#demoQr img{border:2px solid var(--ink)}
+</style>
+
+<canvas id="c"></canvas>
+
+<div id="hud" class="hud" hidden>
+  <div class="hudRow">
+    <div class="hp"><i id="hpFill"></i><span id="hpNum"></span></div>
+    <div class="clock" id="hTime">9:00</div>
+    <button class="pbtn" id="pauseBtn" aria-label="Pause">II</button>
+  </div>
+  <div id="meter"><div class="segs" id="segs"></div><div class="goal" id="hGoal"></div></div>
+  <div class="bossBar" id="bossBar" hidden><span id="bossName"></span><div><i id="bossFill"></i></div></div>
+  <div id="evBar" hidden><div class="evRow"><span id="evIcon"></span><div class="evRun"><span id="evText"></span></div></div><i id="evFill"></i></div>
+</div>
+<div class="hint" id="hint" hidden></div>
+<div class="say" id="say" hidden></div>
+
+<section id="storyUi" hidden>
+  <button class="quiet" id="stSkip">Skip</button>
+  <div id="stLine"></div>
+  <button class="cta go" id="stCta" hidden>Clock in</button>
+</section>
+
+<section id="home" class="mapScreen" hidden>
+  <div class="mapTop"><div class="mapInner">
+    <div class="deskTop">
+      <h2>My Desk</h2>
+      <button id="wkView"></button>
+      <button id="wkSettings" aria-label="Settings">⚙</button>
+    </div>
+    <div class="sub" id="wkScore"></div>
+  </div></div>
+  <div class="deskArt"><canvas id="wkArt"></canvas><button id="wkCenter" hidden>My desk</button></div>
+  <div class="mapBottom">
+    <div class="mapInner" id="wkFoot">
+      <div class="sub" id="wkHint" hidden>Tap an item to upgrade it. Drag to look around</div>
+      <button class="cta go" id="wkPlay">Clock in</button>
+      <button id="wkBoost" hidden>Need a boost?</button>
+    </div>
+    <div class="mapInner tray" id="wkTray" hidden></div>
+    <nav class="mapInner tabbar">
+      <button class="tab on" aria-current="page"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="9"/><path d="M10 12v3M6 17h8"/></svg>Desk</button>
+      <button class="tab" id="wkRoad"><svg viewBox="0 0 20 20"><path d="M5 18V3M5 4h10l-2 3 2 3H5"/></svg>Stages</button>
+      <button class="tab badge" id="wkStore"><svg viewBox="0 0 20 20"><path d="M4 7h12l-1 10H5zM7 7a3 3 0 0 1 6 0"/></svg>Store<small id="wkPay">$0</small><b hidden></b></button>
+    </nav>
+  </div>
+</section>
+
+<section id="menu" class="mapScreen" hidden>
+  <div class="mapTop"><div class="mapInner">
+    <div class="roadTop">
+      <button id="mPrev" aria-label="Previous world">‹</button>
+      <div><h2 id="mTitle">Intern</h2><div class="sub" id="mSub"></div></div>
+      <button id="mNext" aria-label="Next world">›</button>
+    </div>
+    <div class="bar"><i id="mFill"></i></div>
+    <div class="row sub"><span id="mStars"></span><span id="mGate"></span></div>
+  </div></div>
+  <div class="mapScroll" id="road"><div class="map" id="map"><canvas id="mapArt"></canvas><div id="mapNodes"></div></div></div>
+  <div class="mapBottom" id="mBottom"><div class="mapInner">
+    <button class="drawer" id="mDrawer" aria-controls="mDrawerBody"></button>
+    <div class="mapInner drawerBody" id="mDrawerBody">
+      <div class="goals" id="mGoals"></div>
+      <button class="cta go" id="mPlay">Clock in</button>
+      <button id="mBoost" hidden>Need a boost?</button>
+    </div>
+    <nav class="tabbar">
+      <button class="tab" id="mHome"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="9"/><path d="M10 12v3M6 17h8"/></svg>Desk</button>
+      <button class="tab on" aria-current="page"><svg viewBox="0 0 20 20"><path d="M5 18V3M5 4h10l-2 3 2 3H5"/></svg>Stages</button>
+      <button class="tab badge" id="mBenefits"><svg viewBox="0 0 20 20"><path d="M4 7h12l-1 10H5zM7 7a3 3 0 0 1 6 0"/></svg>Store<small id="mPay">$0</small><b hidden></b></button>
+    </nav>
+  </div></div>
+</section>
+
+<section id="gift" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Daily gift</h2>
+    <ul class="days" id="gDays"></ul>
+    <div class="row"><span id="gDay"></span><span class="pay" id="gPay"></span></div>
+    <button class="cta" id="gTake">Collect</button>
+  </div>
+</section>
+
+<section id="stageCard" class="screen dim memo" hidden>
+  <div class="panel">
+    <div class="tag">Memo · <span id="dcArena"></span></div>
+    <h2 id="dcName"></h2>
+    <p id="dcMemo"></p>
+    <p class="eventNote" id="dcEvent"></p>
+  </div>
+</section>
+
+<section id="benefits" class="screen dim" hidden>
+  <div class="panel">
+    <div class="row"><h2>Store</h2><span class="pay" id="bPay">$0</span><button class="trayClose" id="bClose" aria-label="Close store">✕</button></div>
+    <div class="sub" id="bStock"></div>
+    <button class="proBar" id="bPro"></button>
+    <div class="tabs"><button id="tUp">Upgrades</button><button id="tDesk">Desk</button><button id="tSkins">Skins</button><button id="tBoosts">Boosts</button></div>
+    <div class="stats" id="bStats"></div>
+    <div id="bList"></div>
+    <div class="trayActs" id="bAct" hidden></div>
+  </div>
+</section>
+
+<section id="boostSheet" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Need a boost?</h2>
+    <p class="sub">Lasts your next stage.</p>
+    <div id="bsList"></div>
+    <button class="cta go" id="bsYes">Pick a boost</button>
+    <button class="quiet" id="bsNo">Cancel</button>
+  </div>
+</section>
+
+<section id="proSheet" class="screen dim" hidden>
+  <div class="panel">
+    <h2 id="proTitle">Desk Rush Pro</h2>
+    <ul class="checks" id="proRows"></ul>
+    <p class="sub" id="proNote"></p>
+    <button class="cta" id="proBuy">Get Pro</button>
+    <button class="quiet" id="proRestore">Restore purchase</button>
+    <button class="quiet" id="proClose">Not now</button>
+  </div>
+</section>
+
+<section id="savePrompt" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Keep your career safe</h2>
+    <p class="sub" id="spText">Sign in with Google Play Games to get your career back on a new phone. You can do this later in Settings.</p>
+    <button class="cta go" id="spYes">Sign in</button>
+    <button class="quiet" id="spNo">Not now</button>
+  </div>
+</section>
+
+<!-- Cloud save (C6): only when this phone's career and Google Play's each have something the other lacks. -->
+<section id="cloudPick" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Two saved careers</h2>
+    <p class="sub">This phone and Google Play have different careers. Pick the one to keep. The other is replaced.</p>
+    <div id="cpList"></div>
+    <button class="cta go" id="cpKeep" disabled>Keep this one</button>
+  </div>
+</section>
+
+<!-- Ratings (C7): Back at My Desk in the app. Back or a tap outside means Stay. -->
+<section id="leave" class="screen dim" hidden>
+  <div class="panel">
+    <div class="lvWave">👋</div>
+    <h2>Clocking out?</h2>
+    <p class="sub">Enjoying the job? A rating helps a lot.</p>
+    <button class="cta" id="lvRate">Rate Desk Rush ★</button>
+    <button id="lvPro">Go <b class="proTag">PRO</b></button>
+    <div class="pair"><button id="lvClose">Close game</button><button id="lvStay">Stay</button></div>
+  </div>
+</section>
+
+<section id="confirm" class="screen dim" hidden>
+  <div class="panel">
+    <h2 id="cfTitle"></h2>
+    <p class="sub" id="cfDetail"></p>
+    <div class="row"><span>Price</span><span class="pay" id="cfPrice"></span></div>
+    <button class="cta" id="cfYes">Buy</button>
+    <button class="quiet" id="cfNo">Cancel</button>
+  </div>
+</section>
+
+<section id="settings" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Settings</h2>
+    <div class="setList">
+      <button id="sMode"></button>
+      <button id="sSound">Sound: On</button>
+      <button id="sSave">Save progress</button>
+      <button id="sRestore">Restore purchase</button>
+      <button id="sAds">Ad choices</button>
+      <button id="sRate">Rate Desk Rush</button>
+      <a class="setLink" id="sPrivacy" href="https://jdevsappstudio.com/deskrush/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>
+      <button id="sStory">Replay story</button>
+      <button id="sReset">Reset progress</button>
+      <div class="pair testRow" id="sTest"><button id="sTestPro"></button><button id="sTestAd"></button></div>
+      <div class="pair testRow" id="sTestRegionRow"><button id="sTestRegion"></button></div>
+    </div>
+    <p class="sub setNote" id="sNote" hidden></p>
+    <button class="cta" id="sBack">Done</button>
+    <div class="sub setVer" id="sVer"></div>
+  </div>
+</section>
+
+<section id="pause" class="screen dim" hidden>
+  <div class="panel">
+    <h2>On break</h2>
+    <div class="stats" id="pauseStats"></div>
+    <ul class="powers" id="pausePowers"></ul>
+    <p class="none" id="pauseNone">No powers yet.</p>
+    <button class="cta" id="resume">Back to work</button>
+    <button class="quiet" id="quit">Give up</button>
+  </div>
+</section>
+
+<section id="death" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Burned out</h2>
+    <p class="offline" id="deathOffline" hidden><strong>No internet</strong>Turn on Wi-Fi or mobile data to watch the ad, then tap Retry.</p>
+    <button class="cta" id="revive">Revive</button>
+    <div class="reviveNote" id="reviveNote"></div>
+    <button class="quiet adsOn" id="deathAdsOn" hidden>Ads are off · <u>Turn on</u></button>
+    <button class="quiet" id="giveup">Give up</button>
+    <button class="quiet proLink" id="deathPro">No ads with <b>PRO</b></button>
+  </div>
+</section>
+
+<section id="promotion" class="screen dim" hidden>
+  <div class="panel">
+    <div class="stamp good"><span>PROMOTED</span></div>
+    <h2 id="prTitle"></h2>
+    <ul class="checks" id="prRows"></ul>
+    <button class="cta go" id="prNext"></button>
+  </div>
+</section>
+
+<section id="result" class="screen dim" hidden>
+  <div class="panel">
+    <div class="deskStrip"><canvas id="resArt"></canvas><div><strong id="resDeskPay"></strong><span id="resDeskNext"></span></div></div>
+    <div class="stamp" id="resStamp"><span id="resTime"></span></div>
+    <h2 id="resTitle">Clocked out!</h2>
+    <div class="review"><span>Performance review</span><strong id="resReview"></strong><div class="stars" id="resStars"></div></div>
+    <ul class="checks" id="resRows"></ul>
+    <div class="row"><span>Pay</span><span class="pay" id="resPay"></span></div>
+    <div class="row" id="resOvertimeRow" hidden><span>Overtime</span><span class="pay" id="resOvertime"></span></div>
+    <div class="row" id="resStockRow" hidden><span>Stock Options</span><span class="pay" id="resStock"></span></div>
+    <div class="row" id="resSickRow" hidden><span>Sick Day</span><strong id="resSick"></strong></div>
+    <button class="cta go" id="resNext">Next</button>
+    <button class="quiet" id="resEasy" hidden></button>
+    <div class="pair"><button id="resDouble" hidden></button><button id="resBoost" hidden>Need a boost?</button></div>
+    <button class="quiet proLink" id="resPro" hidden>No ads with <b>PRO</b></button>
+    <button class="quiet adsOn" id="resAdsOn" hidden>Double pay needs ads · <u>Turn on</u></button>
+    <nav class="tabbar">
+      <button class="tab" id="resDesk"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="9"/><path d="M10 12v3M6 17h8"/></svg>Desk</button>
+      <button class="tab" id="resMenu"><svg viewBox="0 0 20 20"><path d="M5 18V3M5 4h10l-2 3 2 3H5"/></svg>Stages</button>
+      <button class="tab badge" id="resBenefits"><svg viewBox="0 0 20 20"><path d="M4 7h12l-1 10H5zM7 7a3 3 0 0 1 6 0"/></svg>Store<b hidden></b></button>
+    </nav>
+  </div>
+</section>
+
+<!-- Consent (C3): EEA, UK and Switzerland only. Last, so it sits over Settings, death and result.
+     Accept and Decline look the same on purpose. Wording is a draft with no legal review. -->
+<section id="consent" class="screen dim" hidden>
+  <div class="panel">
+    <h2>Before you clock in</h2>
+    <p class="csText">Desk Rush is free because of ads. With your OK, our ad partners <b>Unity Ads</b> and <b>ironSource</b> may use your device's ad ID to show and measure ads. We also collect anonymous gameplay stats (PostHog) and crash reports (Firebase Crashlytics) to make the game better.</p>
+    <p class="csText">Decline and none of this runs. The game is the same, with no ads, and a revive costs pay instead.</p>
+    <p class="sub">Change this any time in Settings › Ad choices.</p>
+    <p class="sub" id="csNow" hidden></p>
+    <div class="pair csPair"><button id="csNo">Decline</button><button id="csYes">Accept</button></div>
+    <a class="setLink csLink" href="https://jdevsappstudio.com/deskrush/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>
+  </div>
+</section>
+
+<noscript><p style="padding:20px">Desk Rush needs JavaScript. You can also <a href="https://play.google.com/store/apps/details?id=com.jdevsappstudio.clockout.officesurvivor">get it on Google Play</a>.</p></noscript>
+<script>try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}</script>
+<script src="src/config.js"></script>
+<script src="src/game.js"></script>
+<script src="src/bot.js"></script>
+<script src="src/render.js"></script>
+<script src="src/desk.js"></script>
+<script src="src/save.js"></script>
+<script src="src/ui.js"></script>
+<script src="demo.js"></script>
